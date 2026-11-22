@@ -23,6 +23,7 @@ protected:
 
 	/** Initialization */
 	virtual void BeginPlay() override;
+	void DelayBeginPlay();
 
 	/** Assigns a PlayerStart to a specific player */
 	virtual AActor* ChoosePlayerStart_Implementation(AController* Player) override;

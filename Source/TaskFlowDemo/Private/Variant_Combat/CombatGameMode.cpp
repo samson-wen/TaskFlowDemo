@@ -15,6 +15,13 @@ void ACombatGameMode::BeginPlay()
 {
 	Super::BeginPlay();
 
+	GetWorldTimerManager().SetTimerForNextTick(this, &ACombatGameMode::DelayBeginPlay);
+	
+}
+
+
+void ACombatGameMode::DelayBeginPlay()
+{
 	// create each additional local player.
 	// Player 0 will be created automatically as part of regular game init
 	for (int32 i = 2; i <= NumberOfLocalPlayers; ++i)
