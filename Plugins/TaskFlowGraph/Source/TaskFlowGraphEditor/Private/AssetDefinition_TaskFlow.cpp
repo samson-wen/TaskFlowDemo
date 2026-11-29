@@ -26,9 +26,9 @@ TSoftClassPtr<UObject> UAssetDefinition_TaskFlow::GetAssetClass() const
 
 TConstArrayView<FAssetCategoryPath> UAssetDefinition_TaskFlow::GetAssetCategories() const
 {
-	static const FAssetCategoryPath Categories[] =
+	static const TArray<FAssetCategoryPath, TFixedAllocator<1>> Categories =
 	{
-		FAssetCategoryPath(EAssetCategoryPaths::Gameplay, LOCTEXT("TaskFlow_SubMenu", "Task Flow"), ECategoryMenuType::Section)
+		FAssetCategoryPath(EAssetCategoryPaths::Gameplay, LOCTEXT("TaskFlow_SubMenu", "Task Flow"))
 	};
 
 	return Categories;
