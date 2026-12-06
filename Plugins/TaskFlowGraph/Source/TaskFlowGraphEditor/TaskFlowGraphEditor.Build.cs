@@ -14,7 +14,6 @@ public class TaskFlowGraphEditor : ModuleRules
                 "Engine",
                 "UnrealEd",
                 "GraphEditor",
-                "AssetDefinition",
                 "Slate",
                 "SlateCore",
                 "PropertyEditor",
@@ -28,5 +27,6 @@ public class TaskFlowGraphEditor : ModuleRules
                 "Json",
                 "DesktopPlatform"
             });
+
     }
 }

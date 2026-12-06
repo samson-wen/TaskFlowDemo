@@ -71,7 +71,7 @@ public:
 
 	/** Step interval (seconds) between nodes. 0 means run everything synchronously; >0 lets you watch nodes execute one by one. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "TaskFlow")
-	float StepDelaySeconds = 0.5f;
+	float StepDelaySeconds = 0.f;
 
 	//~ Begin USubsystem Interface
 	virtual void Deinitialize() override;

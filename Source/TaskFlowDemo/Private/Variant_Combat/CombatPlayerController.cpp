@@ -10,12 +10,23 @@
 #include "Engine/LocalPlayer.h"
 #include "Engine/World.h"
 #include "Blueprint/UserWidget.h"
+#include "Variant_Combat/UI/TaskHudWidget.h"
 #include "TaskFlowDemo.h"
 #include "Widgets/Input/SVirtualJoystick.h"
 
 void ACombatPlayerController::BeginPlay()
 {
 	Super::BeginPlay();
+
+	// Create the task HUD for the local player; the widget itself anchors right-middle.
+	if (IsLocalPlayerController() && TaskHudWidgetClass != nullptr)
+	{
+		TaskHudWidget = CreateWidget<UTaskHudWidget>(this, TaskHudWidgetClass);
+		if (TaskHudWidget != nullptr)
+		{
+			TaskHudWidget->AddToViewport(10);
+		}
+	}
 }
 
 void ACombatPlayerController::SetupInputComponent()

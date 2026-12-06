@@ -509,8 +509,7 @@ void FTaskFlowGraphEditor::OnNodeDoubleClicked(UEdGraphNode* Node)
 		return;
 	}
 
-	// OpenEditorForAsset goes through UAssetDefinition_TaskFlow::OpenAssets, which focuses an
-	// already-open editor instead of opening a duplicate one.
+	// OpenEditorForAsset focuses an already-open editor instead of opening a duplicate one.
 	if (UAssetEditorSubsystem* AssetEditorSubsystem = GEditor->GetEditorSubsystem<UAssetEditorSubsystem>())
 	{
 		AssetEditorSubsystem->OpenEditorForAsset(Asset);

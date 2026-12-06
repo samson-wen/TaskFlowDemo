@@ -14,7 +14,11 @@ UGSTaskFlowComponent::UGSTaskFlowComponent()
 void UGSTaskFlowComponent::BeginPlay()
 {
 	Super::BeginPlay();
-	StartDefaultTaskFlows();
+	AActor* OwnerActor = GetOwner();
+	if (IsValid(OwnerActor) && OwnerActor->HasAuthority())
+	{
+		StartDefaultTaskFlows();
+	}
 }
 
 UTaskFlowRunner* UGSTaskFlowComponent::StartTaskFlow(UTaskFlowAsset* InAsset)

@@ -8,6 +8,7 @@
 
 class UInputMappingContext;
 class ACombatCharacter;
+class UTaskHudWidget;
 
 /**
  *  Simple Player Controller for a third person combat game
@@ -47,6 +48,14 @@ protected:
 
 	/** Transform to respawn the character at. Can be set to create checkpoints */
 	FTransform RespawnTransform;
+
+	/** Optional task HUD class; when set, a task list widget is created for the local player. */
+	UPROPERTY(EditAnywhere, Category = "UI|Task")
+	TSubclassOf<UTaskHudWidget> TaskHudWidgetClass;
+
+	/** Task HUD instance owned by this controller. */
+	UPROPERTY()
+	TObjectPtr<UTaskHudWidget> TaskHudWidget;
 
 protected:
 

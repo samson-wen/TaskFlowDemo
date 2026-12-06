@@ -9,6 +9,17 @@
 /** Dynamic multicast delegate for global game events (Blueprint-bindable). */
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FAcceptTaskEvent, int32, TaskId, APlayerState*, PlayerState);
 
+/** Fired when a player completes a task. */
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FCompleteTaskEvent, int32, TaskId, APlayerState*, PlayerState);
+
+/** Fired when one objective of a task changes progress. */
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_FourParams(
+	FTaskObjectiveProgressEvent,
+	int32, TaskId,
+	int32, ObjectiveIndex,
+	int32, CurrentProgress,
+	int32, RequiredProgress);
+
 /**
  * Game-instance-wide event bus for global broadcasting and listening.
  *
@@ -39,4 +50,12 @@ public:
 
 	UPROPERTY(BlueprintAssignable, Category = "Game Events")
 	FAcceptTaskEvent OnAcceptTaskEvt;
+
+	/** Broadcast when a player's task is completed. Widgets listen here to show the completion toast. */
+	UPROPERTY(BlueprintAssignable, Category = "Game Events")
+	FCompleteTaskEvent OnCompleteTaskEvt;
+
+	/** Broadcast when a task objective's progress changes. Widgets listen here to refresh the target list. */
+	UPROPERTY(BlueprintAssignable, Category = "Game Events")
+	FTaskObjectiveProgressEvent OnTaskObjectiveProgressEvt;
 };

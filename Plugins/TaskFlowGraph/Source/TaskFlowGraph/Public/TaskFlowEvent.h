@@ -3,7 +3,15 @@
 #include "CoreMinimal.h"
 #include "UObject/Interface.h"
 #include "UObject/Object.h"
+
+// FInstancedStruct shipped in the Experimental/StructUtils plugin in UE5.0 and moved into
+// CoreUObject in UE5.1 (with a new include path).
+#if ENGINE_MAJOR_VERSION > 5 || (ENGINE_MAJOR_VERSION == 5 && ENGINE_MINOR_VERSION >= 1)
 #include "StructUtils/InstancedStruct.h"
+#else
+#include "InstancedStruct.h"
+#endif
+
 #include "TaskFlowEvent.generated.h"
 
 /**

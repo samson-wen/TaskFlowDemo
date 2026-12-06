@@ -133,6 +133,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Task")
 	TArray<FGameTaskObjective> Objectives;
 
+	/** TaskID to start automatically after this one completes; 0 means no follow-up task. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Task")
+	int32 NextTaskID = 0;
+
 	/**
 	 * TaskFlowAsset bound to this task; drives the actual flow at runtime.
 	 *

@@ -2,7 +2,11 @@
 
 #include "TaskFlowBlackboard.h"
 
+#if ENGINE_MAJOR_VERSION > 5 || (ENGINE_MAJOR_VERSION == 5 && ENGINE_MINOR_VERSION >= 1)
 #include UE_INLINE_GENERATED_CPP_BY_NAME(TaskFlowBlackboardFactory)
+#else
+#include "TaskFlowBlackboardFactory.gen.cpp"
+#endif
 
 #define LOCTEXT_NAMESPACE "TaskFlowBlackboardFactory"
 
