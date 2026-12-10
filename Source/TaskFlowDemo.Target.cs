@@ -3,8 +3,6 @@
 using UnrealBuildTool;
 using System.Collections.Generic;
 
-
-
 public class TaskFlowDemoTarget : TargetRules
 {
 	public TaskFlowDemoTarget(TargetInfo Target) : base(Target)
