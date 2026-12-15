@@ -8,6 +8,7 @@ class AActor;
 class UObject;
 
 /**
+*******************
  * Configurable reference to an Actor placed in a level.
  *
  * In the Details panel, the Actor field provides UE's native scene picker (eye-dropper and
